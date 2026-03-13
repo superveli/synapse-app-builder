@@ -1,0 +1,168 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Synapse\AiPageBuilder\Flow\Nodes;
+
+use Synapse\AiPageBuilder\Capabilities\CapabilityCategory;
+use Synapse\AiPageBuilder\Capabilities\CapabilityDefinition;
+use Synapse\AiPageBuilder\Capabilities\CapabilityInput;
+use Synapse\AiPageBuilder\Flow\Contracts\FlowNodeHandler;
+use Synapse\AiPageBuilder\Flow\Contracts\ProvidesNodeDefinition;
+use Synapse\AiPageBuilder\Flow\FlowContext;
+use Synapse\AiPageBuilder\Models\Page;
+use Synapse\AiPageBuilder\Services\PageBuilderMailer;
+use Throwable;
+
+/**
+ * Sends an email from a flow. The HTML body is a reusable builder page tagged
+ * as an email template (pages with kind=email) — selected by slug — so no
+ * separate email-authoring surface is needed. The page's html (+ css) is
+ * interpolated against the flow context, so `{{ input.x }}` / `{{ vars.x }}` /
+ * `{{ states.x }}` tokens in the template are filled in at send time.
+ *
+ * Sending goes through PageBuilderMailer (the builder's own SMTP transport,
+ * configured in Settings) — never the host app's mailer.
+ *
+ * Node config shape:
+ *   {
+ *     "to":       "{{ input.email }}",   // required (interpolated); array or comma list ok
+ *     "subject":  "Welcome {{ input.name }}",
+ *     "template": "welcome-email",        // slug of an email-template page (body source)
+ *     "body":     "<p>...</p>",           // inline HTML fallback when no template
+ *     "cc":       "redacted-email",      // optional
+ *     "bcc":      "",                      // optional
+ *     "reply_to": "",                      // optional
+ *     "output":   "email"                  // ctx var to receive {sent, error?}
+ *   }
+ *
+ * Failure is non-fatal: a missing transport or a send error is recorded in the
+ * output var ({ "sent": false, "error": "…" }) and the flow continues.
+ */
+class SendEmailNode implements FlowNodeHandler, ProvidesNodeDefinition
+{
+    public function __construct(private readonly PageBuilderMailer $mailer) {}
+
+    public function type(): string
+    {
+        return 'send_email';
+    }
+
+    public function definition(): CapabilityDefinition
+    {
+        return new CapabilityDefinition(
+            key: $this->type(),
+            label: 'Send Email',
+            category: CapabilityCategory::Communication,
+            description: 'Sends an email through the builder\'s own SMTP transport. The body is an email-template page selected by slug, or inline HTML; both are interpolated against the flow. Failures are non-fatal and reported in the output variable.',
+            usage: 'to "{{ input.email }}", subject "Welcome {{ input.name }}", template "welcome-email", output "email" → sends, then {{ vars.email.sent }} is true on success.',
+            icon: 'envelope',
+            inputs: [
+                new CapabilityInput('to', 'To', 'string', required: true, help: 'Recipient(s) — a single address, a comma-separated list, or an array (interpolated).'),
+                new CapabilityInput('subject', 'Subject', 'string', help: 'Email subject line (interpolated).'),
+                new CapabilityInput('template', 'Template page', 'string', help: 'Slug of an email-template page used as the HTML body. Takes precedence over the inline body.'),
+                new CapabilityInput('body', 'Inline body', 'text', help: 'Inline HTML body used when no template slug is given (interpolated).'),
+                new CapabilityInput('cc', 'CC', 'string', help: 'Optional carbon-copy recipient(s).'),
+                new CapabilityInput('bcc', 'BCC', 'string', help: 'Optional blind carbon-copy recipient(s).'),
+                new CapabilityInput('reply_to', 'Reply-To', 'string', help: 'Optional reply-to address.'),
+                new CapabilityInput('output', 'Output variable', 'string', default: 'email', help: 'Context variable receiving {sent: bool, error?: string} (default "email").'),
+            ],
+            outputHandles: ['next'],
+        );
+    }
+
+    /**
+     * @param  array<string,mixed>  $node
+     * @return array<int,string>
+     */
+    public function run(array $node, FlowContext $context): array
+    {
+        $config = (array) ($node['config'] ?? []);
+        $output = (string) ($config['output'] ?? 'email');
+
+        $to = $this->recipients($context->interpolateDeep($config['to'] ?? ''));
+        $subject = (string) $context->interpolate((string) ($config['subject'] ?? ''));
+        $html = $this->resolveBody($config, $context);
+
+        if ($to === [] || $html === '') {
+            $context->set($output, ['sent' => false, 'error' => 'Missing recipient or empty body.']);
+
+            return (array) ($node['next'] ?? []);
+        }
+
+        if (! $this->mailer->configured()) {
+            $context->set($output, ['sent' => false, 'error' => 'Email is not configured. Set the SMTP transport in Page Builder Settings.']);
+
+            return (array) ($node['next'] ?? []);
+        }
+
+        $opts = [];
+        foreach (['cc', 'bcc', 'reply_to'] as $key) {
+            $val = $context->interpolate((string) ($config[$key] ?? ''));
+            if (trim($val) !== '') {
+                $opts[$key] = $key === 'reply_to' ? $val : $this->recipients($val);
+            }
+        }
+
+        try {
+            $this->mailer->send($to, $subject, $html, $opts);
+            $context->set($output, ['sent' => true]);
+        } catch (Throwable $e) {
+            $context->set($output, ['sent' => false, 'error' => $e->getMessage()]);
+        }
+
+        return (array) ($node['next'] ?? []);
+    }
+
+    /**
+     * The interpolated HTML body: an email-template page's html (+ its css
+     * inlined as a <style> block) when a template slug is given, else the
+     * inline `body` config. Interpolated against the flow context either way.
+     *
+     * @param  array<string,mixed>  $config
+     */
+    private function resolveBody(array $config, FlowContext $context): string
+    {
+        $slug = trim((string) ($config['template'] ?? ''));
+
+        if ($slug !== '') {
+            /** @var class-string<Page> $model */
+            $model = config('ai-page-builder.models.page', Page::class);
+            $page = $model::query()->where('slug', $slug)->first();
+
+            if ($page !== null) {
+                $css = is_string($page->css) && $page->css !== '' ? '<style>'.$page->css.'</style>' : '';
+                $html = $css.(is_string($page->html) ? $page->html : '');
+
+                return (string) $context->interpolate($html);
+            }
+        }
+
+        return (string) $context->interpolate((string) ($config['body'] ?? ''));
+    }
+
+    /**
+     * Normalise a recipient value (string, comma list, or array) to a clean
+     * list of addresses.
+     *
+     * @return list<string>
+     */
+    private function recipients(mixed $value): array
+    {
+        if (is_array($value)) {
+            $items = $value;
+        } else {
+            $items = explode(',', (string) $value);
+        }
+
+        $out = [];
+        foreach ($items as $item) {
+            $addr = trim((string) $item);
+            if ($addr !== '') {
+                $out[] = $addr;
+            }
+        }
+
+        return array_values(array_unique($out));
+    }
+}
