@@ -19,3 +19,4 @@ class ListPartials extends ListRecords
         ];
     }
 }
+
