@@ -81,3 +81,4 @@ class EnsureDataApiSameOrigin
         return null;
     }
 }
+
