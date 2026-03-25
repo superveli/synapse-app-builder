@@ -59,3 +59,4 @@ it('forgets a key', function (): void {
     expect($s->has('home_page'))->toBeFalse()
         ->and($s->get('home_page'))->toBeNull();
 });
+
