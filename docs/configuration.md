@@ -155,4 +155,3 @@ Controls the public image upload endpoint (`POST /pb-upload`) used by generated 
 | `uploads.max_kb` | `AI_PAGE_BUILDER_UPLOAD_MAX_KB` | `5120` | Maximum upload size in KB (default 5 MB). Requests over the limit return `413`. |
 
 Next: [Extending](extending.md).
-
