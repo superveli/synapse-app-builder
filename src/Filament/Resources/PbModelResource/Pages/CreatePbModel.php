@@ -46,3 +46,4 @@ class CreatePbModel extends CreateRecord
         return static::getResource()::getUrl('edit', ['record' => $this->getRecord()]);
     }
 }
+
