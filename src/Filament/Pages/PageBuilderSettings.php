@@ -726,3 +726,4 @@ class PageBuilderSettings extends FilamentPage
         return $atRoot ? "/{$prefix}  and  /" : "/{$prefix}";
     }
 }
+

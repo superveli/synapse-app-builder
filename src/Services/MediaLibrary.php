@@ -78,3 +78,4 @@ class MediaLibrary
         return $info === false ? [null, null] : [(int) $info[0], (int) $info[1]];
     }
 }
+
