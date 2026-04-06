@@ -102,3 +102,4 @@ it('states the hard rules including the no-executable-directive rule', function 
         ->toContain('@click')
         ->toContain('x-text');
 });
+
