@@ -304,3 +304,4 @@ it('still applies a fully valid plan after the validation gate', function (): vo
         ->and(PbModel::query()->where('key', 'leads')->exists())->toBeTrue()
         ->and(Page::query()->where('slug', 'home')->exists())->toBeTrue();
 });
+
