@@ -11,3 +11,4 @@ class ListRecordRevisions extends ListRecords
 {
     protected static string $resource = RecordRevisionResource::class;
 }
+
