@@ -140,4 +140,3 @@ class ThemeSettings extends FilamentPage
         Notification::make()->success()->title('Theme saved')->send();
     }
 }
-
