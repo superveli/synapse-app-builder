@@ -449,4 +449,3 @@ class BuildPlanValidator
         return gettype($value);
     }
 }
-
