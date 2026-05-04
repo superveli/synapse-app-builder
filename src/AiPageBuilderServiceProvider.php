@@ -609,3 +609,4 @@ class AiPageBuilderServiceProvider extends PackageServiceProvider
         );
     }
 }
+
