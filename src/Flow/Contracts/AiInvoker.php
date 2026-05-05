@@ -20,3 +20,4 @@ interface AiInvoker
      */
     public function invoke(string $integration, array $args = [], array $messages = [], array $opts = []): string;
 }
+
