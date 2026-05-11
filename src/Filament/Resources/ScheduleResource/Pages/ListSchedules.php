@@ -19,3 +19,4 @@ class ListSchedules extends ListRecords
         ];
     }
 }
+
