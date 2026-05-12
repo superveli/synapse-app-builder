@@ -11,4 +11,3 @@ class CreatePbUser extends CreateRecord
 {
     protected static string $resource = PbUserResource::class;
 }
-
