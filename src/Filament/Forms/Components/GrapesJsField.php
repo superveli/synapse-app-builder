@@ -66,3 +66,4 @@ class GrapesJsField extends Field
         return BlockVocabulary::toArray();
     }
 }
+

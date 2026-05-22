@@ -173,3 +173,4 @@ class PermissionsRelationManager extends RelationManager
             ]);
     }
 }
+
