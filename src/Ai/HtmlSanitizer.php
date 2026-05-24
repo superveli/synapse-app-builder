@@ -267,3 +267,4 @@ final class HtmlSanitizer
         return true;
     }
 }
+

@@ -166,3 +166,4 @@ class SendEmailNode implements FlowNodeHandler, ProvidesNodeDefinition
         return array_values(array_unique($out));
     }
 }
+

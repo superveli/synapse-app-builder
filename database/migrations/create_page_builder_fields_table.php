@@ -33,3 +33,4 @@ return new class extends Migration
         Schema::connection(PbSchema::connection())->dropIfExists(PbSchema::table('fields'));
     }
 };
+
