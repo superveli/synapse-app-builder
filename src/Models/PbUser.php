@@ -97,3 +97,4 @@ class PbUser extends Authenticatable implements AuthenticatableContract
         return (bool) $this->role?->is_admin;
     }
 }
+
