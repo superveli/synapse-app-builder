@@ -16,3 +16,4 @@ Route::post('/lint/php', [CodeLintController::class, 'php'])
 // Dockable AI chat (admin panel): propose a plan, then apply it.
 Route::post('/ai-chat', [AiChatController::class, 'send'])->name('ai-page-builder.ai-chat.send');
 Route::post('/ai-chat/apply', [AiChatController::class, 'apply'])->name('ai-page-builder.ai-chat.apply');
+
