@@ -161,3 +161,4 @@ class PageBuilderMailer
         ), static fn (string $address): bool => $address !== ''));
     }
 }
+
