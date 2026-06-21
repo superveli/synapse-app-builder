@@ -112,3 +112,4 @@ class RegistrationController
         return '/'.$this->loginPath();
     }
 }
+
