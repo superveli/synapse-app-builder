@@ -73,3 +73,4 @@ class InviteController
         return '/'.$this->loginPath();
     }
 }
+
