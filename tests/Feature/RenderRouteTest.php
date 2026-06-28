@@ -164,3 +164,4 @@ it('caches rendered output between requests', function (): void {
 
     $this->get('/p/cached')->assertSee('cached body', false)->assertDontSee('changed in db', false);
 });
+

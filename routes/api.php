@@ -18,3 +18,4 @@ Route::get('/{model}/aggregate', [RecordApiController::class, 'aggregate'])->nam
 Route::get('/{model}/{id}', [RecordApiController::class, 'show'])->name('ai-page-builder.records.show');
 Route::match(['put', 'patch'], '/{model}/{id}', [RecordApiController::class, 'update'])->name('ai-page-builder.records.update');
 Route::delete('/{model}/{id}', [RecordApiController::class, 'destroy'])->name('ai-page-builder.records.destroy');
+
