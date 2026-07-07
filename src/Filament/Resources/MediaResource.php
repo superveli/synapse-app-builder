@@ -144,4 +144,3 @@ class MediaResource extends Resource
         ];
     }
 }
-
