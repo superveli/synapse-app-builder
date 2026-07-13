@@ -19,4 +19,3 @@ class ListFunctions extends ListRecords
         ];
     }
 }
-
