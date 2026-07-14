@@ -25,3 +25,4 @@ class PageBuilder extends Facade
         return PageBuilderManager::class;
     }
 }
+

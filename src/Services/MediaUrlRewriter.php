@@ -141,3 +141,4 @@ class MediaUrlRewriter
         return $map;
     }
 }
+

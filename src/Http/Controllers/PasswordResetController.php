@@ -188,3 +188,4 @@ class PasswordResetController
         return '/'.$this->loginPath();
     }
 }
+

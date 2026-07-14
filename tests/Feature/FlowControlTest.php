@@ -332,3 +332,4 @@ it('registers loop and transaction with body output handles', function (): void 
         ->and($defs->get('transaction')->outputHandles)->toContain('committed')
         ->and($defs->get('transaction')->outputHandles)->toContain('rolled_back');
 });
+

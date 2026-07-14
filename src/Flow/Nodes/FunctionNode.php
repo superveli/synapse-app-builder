@@ -158,3 +158,4 @@ class FunctionNode implements FlowNodeHandler, ProvidesNodeDefinition
         }
     }
 }
+

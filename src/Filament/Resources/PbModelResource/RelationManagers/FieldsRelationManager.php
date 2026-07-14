@@ -180,3 +180,4 @@ class FieldsRelationManager extends RelationManager
         $this->syncSchema();
     }
 }
+
