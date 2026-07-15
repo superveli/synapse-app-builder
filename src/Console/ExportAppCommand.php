@@ -42,3 +42,4 @@ class ExportAppCommand extends Command
         return self::SUCCESS;
     }
 }
+
