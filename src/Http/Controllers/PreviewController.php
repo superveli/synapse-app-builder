@@ -34,3 +34,4 @@ class PreviewController
         return new Response($renderer->render($page)->render());
     }
 }
+
