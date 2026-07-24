@@ -48,4 +48,3 @@ class RunCronFlowsCommand extends Command
         return self::SUCCESS;
     }
 }
-
