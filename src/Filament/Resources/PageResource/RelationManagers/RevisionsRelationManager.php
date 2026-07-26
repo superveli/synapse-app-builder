@@ -99,3 +99,4 @@ class RevisionsRelationManager extends RelationManager
             ]);
     }
 }
+

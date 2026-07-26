@@ -98,3 +98,4 @@ it('ignores empty and identity mappings', function (): void {
     expect($report)->toBe([])
         ->and($page->refresh()->html)->toContain('/m/a.png');
 });
+
