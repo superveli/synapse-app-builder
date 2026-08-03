@@ -58,3 +58,4 @@ class PbRole extends Model
         return $this->hasMany(PbUser::class, 'role_id');
     }
 }
+
