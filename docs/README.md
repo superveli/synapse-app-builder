@@ -52,3 +52,4 @@ These docs are the reference: how it installs, how each subsystem works, the exa
 - **State** = a persistent, app-wide global variable (the reactive store; the Filament resource is labelled "States," the model is `Variable`).
 - **Flow** = an automation graph; **Function** = a reusable unit of logic a flow can call.
 - **Built app** vs **host app**: the *host* is your Laravel application; the *built app* is what you author with Synapse (its pages, data and its own `pb`-guard users).
+
