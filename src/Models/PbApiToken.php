@@ -150,3 +150,4 @@ class PbApiToken extends Model
         return hash('sha256', $plain);
     }
 }
+

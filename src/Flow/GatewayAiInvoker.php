@@ -32,4 +32,3 @@ class GatewayAiInvoker implements AiInvoker
         return (string) ($result->text ?? '');
     }
 }
-
