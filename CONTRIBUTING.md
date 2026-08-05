@@ -36,3 +36,4 @@ docker run --rm -v "$PWD":/pkg -w /pkg php:8.3-cli \
 Open an issue with steps to reproduce (bugs) or the use case and proposed API
 (features). For anything security-sensitive, please **do not** open a public issue —
 contact the maintainer directly first.
+
