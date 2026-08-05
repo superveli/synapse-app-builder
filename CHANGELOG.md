@@ -381,3 +381,4 @@ First public release — **Synapse, the AI app builder** for Laravel + Filament.
 - **Email** — an isolated SMTP transport configured in Settings (encrypted password) + a `send_email` flow node that uses any `kind=email` page as an interpolated template, with a "send test" action.
 - **AI app generation** — requires the AI OpenRouter Gateway. A code-generated system prompt + a validated **Build Plan** contract (collections/states/functions/flows/pages/settings) applied idempotently by `BuildPlanApplier`; a **Build with AI** page and a **dockable, thread-retained floating chat** to generate and iteratively refine apps; AI HTML is sanitized; applying is human-in-the-loop.
 - Documentation (`docs/`), marketing cover, and Packagist/Filament submission metadata.
+
