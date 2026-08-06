@@ -119,3 +119,4 @@ section, and the AI build-plan contract can author them directly. When an older
 plan (or a legacy flow) still uses `trigger_type: collection` + `trigger_config`,
 applying it **materializes the equivalent watchers automatically**, so nothing
 silently stops firing.
+
