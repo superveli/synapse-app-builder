@@ -162,3 +162,4 @@ There are two levels of reuse:
 The AI generator applies the same principle: it will factor logic that appears in more than one place into a function or a shared flow, but it won't over-factor a one-off step that only exists in one context.
 
 Next: [Authentication & permissions](authentication-and-permissions.md).
+

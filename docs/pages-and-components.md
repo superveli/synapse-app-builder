@@ -226,3 +226,4 @@ Configuration (see [Configuration → `uploads`](configuration.md#uploads)):
 | `uploads.max_kb` | `AI_PAGE_BUILDER_UPLOADS_MAX_KB` | `5120` | Max upload size in KB |
 
 Next: [Collections & data](collections-and-data.md).
+
