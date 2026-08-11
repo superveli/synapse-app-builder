@@ -32,4 +32,3 @@ trait ResolvesFlowBody
         return ['start' => $start, 'nodes' => $nodes];
     }
 }
-

@@ -41,4 +41,3 @@ class FlowRun extends Model
         return Schema::table('flow_runs');
     }
 }
-

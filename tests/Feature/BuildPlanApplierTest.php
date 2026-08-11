@@ -380,4 +380,3 @@ it('infers kind=email for a page used as a send_email template', function (): vo
 
     expect(Page::query()->where('slug', 'welcome-mail')->value('kind'))->toBe('email');
 });
-

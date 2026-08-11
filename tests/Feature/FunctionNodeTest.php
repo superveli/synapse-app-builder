@@ -115,4 +115,3 @@ it('returns null when a callable runtime key is not registered', function (): vo
 
     expect($ctx->vars['out'])->toBeNull();
 });
-

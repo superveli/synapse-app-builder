@@ -30,4 +30,3 @@ class EditPartial extends EditRecord
         ];
     }
 }
-

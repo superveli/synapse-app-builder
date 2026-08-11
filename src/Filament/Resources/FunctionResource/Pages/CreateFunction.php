@@ -11,4 +11,3 @@ class CreateFunction extends CreateRecord
 {
     protected static string $resource = FunctionResource::class;
 }
-

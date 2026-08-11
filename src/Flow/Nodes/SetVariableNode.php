@@ -96,4 +96,3 @@ class SetVariableNode implements FlowNodeHandler, ProvidesNodeDefinition
         );
     }
 }
-

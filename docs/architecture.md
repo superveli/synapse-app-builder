@@ -105,4 +105,3 @@ Registered in `packageBooted()` of the service provider; all prefixes/middleware
 | AI chat (panel) | `POST /ai-page-builder/ai-chat`, `/ai-chat/apply` | `AiChatController` |
 
 Next: [Pages & components](pages-and-components.md).
-

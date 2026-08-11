@@ -11,4 +11,3 @@ class ListPbUserInvites extends ListRecords
 {
     protected static string $resource = PbUserInviteResource::class;
 }
-

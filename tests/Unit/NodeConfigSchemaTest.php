@@ -194,4 +194,3 @@ it('ConditionNode right input has showIf excluding empty/not_empty operators', f
         ->and($rightInput->showIf['op'])->not->toContain('empty')
         ->and($rightInput->showIf['op'])->not->toContain('not_empty');
 });
-

@@ -56,4 +56,3 @@ class RecordRevision extends Model
         return Schema::table('record_revisions');
     }
 }
-

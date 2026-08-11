@@ -30,4 +30,3 @@ class AppImporter
         return $this->applier->apply($plan, $dryRun);
     }
 }
-

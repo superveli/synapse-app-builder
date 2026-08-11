@@ -47,4 +47,3 @@ final class PartialDataMapper
         return $data;
     }
 }
-

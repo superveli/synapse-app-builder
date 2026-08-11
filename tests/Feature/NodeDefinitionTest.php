@@ -39,4 +39,3 @@ it('routes the condition node through true and false handles', function (): void
     expect($condition)->not->toBeNull();
     expect($condition->outputHandles)->toBe(['true', 'false']);
 });
-

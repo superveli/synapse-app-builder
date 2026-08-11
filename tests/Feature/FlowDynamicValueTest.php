@@ -171,4 +171,3 @@ describe('AI-style checkout flow (args + bare-EL record data)', function (): voi
             ->and(collect($ctx->actions)->pluck('message'))->toContain('Order placed!');
     });
 });
-

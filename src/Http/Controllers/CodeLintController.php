@@ -47,4 +47,3 @@ class CodeLintController
         return response()->json(['errors' => $errors]);
     }
 }
-

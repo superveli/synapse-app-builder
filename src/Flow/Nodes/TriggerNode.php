@@ -37,4 +37,3 @@ class TriggerNode implements FlowNodeHandler, ProvidesNodeDefinition
         );
     }
 }
-

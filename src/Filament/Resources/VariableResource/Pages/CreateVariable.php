@@ -20,4 +20,3 @@ class CreateVariable extends CreateRecord
         return VariableResource::composeValueFromShape($data);
     }
 }
-

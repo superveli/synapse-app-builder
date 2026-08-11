@@ -20,4 +20,3 @@ interface FlowNodeHandler
      */
     public function run(array $node, FlowContext $context): array;
 }
-

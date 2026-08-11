@@ -1493,4 +1493,3 @@
     <script defer src="{{ config('ai-page-builder.assets.alpine_js') }}"></script>
 </body>
 </html>
-

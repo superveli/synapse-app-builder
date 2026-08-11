@@ -28,4 +28,3 @@ final class Schema
         return $tables[$key] ?? $key;
     }
 }
-

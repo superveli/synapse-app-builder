@@ -114,4 +114,3 @@ class Variable extends Model
             : (int) $raw;
     }
 }
-

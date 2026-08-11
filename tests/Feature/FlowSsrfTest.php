@@ -109,4 +109,3 @@ it('does NOT let caller input redirect a record op to another collection', funct
 
     expect($ctx2->get('vars.out'))->toBeArray()->toHaveCount(1);
 });
-

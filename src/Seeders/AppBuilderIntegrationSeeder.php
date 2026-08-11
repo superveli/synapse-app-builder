@@ -90,4 +90,3 @@ class AppBuilderIntegrationSeeder
         return $engine."\n\n## Current app context\nThe app you are building into currently contains:\n\n{{app_context}}\n\nUse this context to avoid duplicating what already exists and to reference existing items when the user refines.";
     }
 }
-

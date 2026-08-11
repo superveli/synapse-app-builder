@@ -101,4 +101,3 @@ it('renders "(none yet)" sections for an empty app', function (): void {
         ->toContain('## Collections')
         ->toContain('(none yet)');
 });
-

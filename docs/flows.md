@@ -419,4 +419,3 @@ Dotted paths drill into arrays (`{{ input.record.email }}`, `{{ vars.records.tot
 Every run is recorded to `page_builder_flow_runs` (`FlowManager`): `flow_id`, `flow_slug_snapshot`, `trigger_type`, `status` (`ok`/`error`), `input`, `result` (`{actions, vars}`), `steps` (per-node `{node, type, status, error?}`), `error`, `duration_ms`.
 
 Next: [Functions & States](functions-and-states.md).
-

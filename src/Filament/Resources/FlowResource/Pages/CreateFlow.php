@@ -11,4 +11,3 @@ class CreateFlow extends CreateRecord
 {
     protected static string $resource = FlowResource::class;
 }
-

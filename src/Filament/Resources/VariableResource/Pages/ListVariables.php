@@ -19,4 +19,3 @@ class ListVariables extends ListRecords
         ];
     }
 }
-

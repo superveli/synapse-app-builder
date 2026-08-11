@@ -200,4 +200,3 @@ class PageResource extends Resource
         ];
     }
 }
-

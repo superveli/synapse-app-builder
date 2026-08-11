@@ -48,4 +48,3 @@ class FlowFunction extends Model
         return 'slug';
     }
 }
-

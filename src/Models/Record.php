@@ -79,4 +79,3 @@ final class Record extends Model
         return $modelClass::query()->where('key', $key)->firstOrFail();
     }
 }
-

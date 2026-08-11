@@ -163,4 +163,3 @@ Every one of these paths funnels through `RecordQuery`, so validation, column ma
 `RecordQuery::validate()` builds rules from each field's `FieldType::validationRules($options)`. Input may be keyed by field key **or** physical column name (relations accept `manager` or `manager_id`). Updates validate in *partial* mode (only present fields; `required` is relaxed). Unmapped keys are dropped.
 
 Next: [Flows](flows.md).
-

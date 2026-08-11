@@ -19,4 +19,3 @@ class EditSchedule extends EditRecord
         ];
     }
 }
-

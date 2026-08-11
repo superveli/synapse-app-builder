@@ -11,4 +11,3 @@ use RuntimeException;
  * (sets FlowContext::$failed) without itself throwing. Caught by TransactionNode.
  */
 class FlowBodyFailed extends RuntimeException {}
-

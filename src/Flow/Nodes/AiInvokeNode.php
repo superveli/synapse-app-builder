@@ -56,4 +56,3 @@ class AiInvokeNode implements FlowNodeHandler, ProvidesNodeDefinition
         return (array) ($node['next'] ?? []);
     }
 }
-

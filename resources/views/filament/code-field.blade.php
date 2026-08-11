@@ -115,4 +115,3 @@
         <div x-ref="editor" style="width:100%;height:{{ (int) $height }}px;border-radius:{{ $editorRadius }};overflow:hidden;"></div>
     </div>
 </x-dynamic-component>
-

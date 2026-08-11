@@ -56,4 +56,3 @@ it('leaves non-cron flows alone', function (): void {
 
     expect(Schedule::query()->where('target_key', 'on-click')->exists())->toBeFalse();
 });
-
