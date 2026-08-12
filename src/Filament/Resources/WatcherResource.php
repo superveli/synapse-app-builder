@@ -505,4 +505,3 @@ class WatcherResource extends Resource
             ->all();
     }
 }
-

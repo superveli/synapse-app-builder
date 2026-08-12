@@ -182,4 +182,3 @@ class PremiumComponentsServiceProvider extends ServiceProvider
 ---
 
 Back to the [docs index](README.md).
-

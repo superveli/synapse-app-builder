@@ -61,4 +61,3 @@ class EditWatcher extends EditRecord
         return WatcherResource::normalizeConfig($data);
     }
 }
-

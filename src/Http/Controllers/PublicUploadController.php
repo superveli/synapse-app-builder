@@ -106,4 +106,3 @@ class PublicUploadController
         );
     }
 }
-

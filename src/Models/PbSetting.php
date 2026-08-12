@@ -38,4 +38,3 @@ class PbSetting extends Model
         return 'key';
     }
 }
-

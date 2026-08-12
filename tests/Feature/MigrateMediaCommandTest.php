@@ -119,4 +119,3 @@ it('defaults to the configured cloud disk as the target', function (): void {
     expect($item->refresh()->disk)->toBe(MediaStorage::DISK);
     Storage::disk(MediaStorage::DISK)->assertExists('page-builder/a.png');
 });
-

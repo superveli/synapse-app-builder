@@ -19,4 +19,3 @@ class EditCredential extends EditRecord
         ];
     }
 }
-

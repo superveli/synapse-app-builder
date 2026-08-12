@@ -17,4 +17,3 @@ class CreatePartial extends CreateRecord
         return PartialDataMapper::split($data);
     }
 }
-

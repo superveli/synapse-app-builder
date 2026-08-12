@@ -145,4 +145,3 @@ class AuthController
         return (string) config('ai-page-builder.auth.guard', 'pb');
     }
 }
-

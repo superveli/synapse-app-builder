@@ -147,4 +147,3 @@ class PbUserInviteResource extends Resource
         ];
     }
 }
-

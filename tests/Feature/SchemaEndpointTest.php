@@ -112,4 +112,3 @@ it('reflects a configured display field in the schema endpoint', function (): vo
 
     expect($body['display_field'])->toBe('status');
 });
-

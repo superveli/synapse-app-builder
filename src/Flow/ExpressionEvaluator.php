@@ -127,4 +127,3 @@ class ExpressionEvaluator
         return $out;
     }
 }
-

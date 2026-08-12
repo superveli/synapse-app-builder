@@ -192,4 +192,3 @@ class PbModel extends Model
         return 'id';
     }
 }
-

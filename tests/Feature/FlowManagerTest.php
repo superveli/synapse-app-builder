@@ -31,4 +31,3 @@ it('runs a flow and records a telemetry row', function (): void {
         ->and($run->result['actions'][0]['message'])->toBe('Hi Sam')
         ->and($run->duration_ms)->toBeGreaterThanOrEqual(0);
 });
-

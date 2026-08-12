@@ -237,4 +237,3 @@ class RecordRevisionResource extends Resource
         ];
     }
 }
-

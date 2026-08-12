@@ -88,4 +88,3 @@ For a **collection-triggered** flow the changed row is at `{{ input.record.<fiel
 See [Flows → Collection trigger](flows.md#collection-trigger). This is exactly the example the AI emits for "a waitlist that emails a welcome on signup" — see [AI](ai.md).
 
 Next: [AI](ai.md).
-

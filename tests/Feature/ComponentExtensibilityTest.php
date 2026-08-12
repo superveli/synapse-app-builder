@@ -144,4 +144,3 @@ it('returns the full block catalogue from PageBuilder::components()', function (
         ->and($keys)->toContain('card')
         ->and($keys)->toContain('data_table');
 });
-

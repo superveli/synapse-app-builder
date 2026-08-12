@@ -45,4 +45,3 @@ class EditFlow extends EditRecord
         ];
     }
 }
-
